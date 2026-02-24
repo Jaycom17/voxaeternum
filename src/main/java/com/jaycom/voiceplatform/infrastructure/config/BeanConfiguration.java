@@ -3,6 +3,7 @@ package com.jaycom.voiceplatform.infrastructure.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.jaycom.voiceplatform.application.output.ErrorFormatter;
 import com.jaycom.voiceplatform.application.output.ManageCallSessionGatewayPort;
 import com.jaycom.voiceplatform.application.output.ManageVoiceAgentGatewayPort;
@@ -26,5 +27,10 @@ public class BeanConfiguration {
         ManageVoiceAgentUCAdapter objManageVoiceAgentUC = new ManageVoiceAgentUCAdapter(objVoiceAgentGateway, objErrorFormatter);
 
         return objManageVoiceAgentUC;
+    }
+
+    @Bean
+    public ObjectMapper objectMapper() {
+        return new ObjectMapper();
     }
 }

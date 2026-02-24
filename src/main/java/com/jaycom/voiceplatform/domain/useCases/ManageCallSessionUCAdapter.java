@@ -40,7 +40,11 @@ public class ManageCallSessionUCAdapter implements ManageCallSessionUCPort {
             }
         }
 
-        callSession.setStatus(SessionStatus.CREATED);
+        if (ChannelType.WEB.equals(channelType) && (phoneNumber == null || phoneNumber.trim().isEmpty())) {
+            callSession.setStatus(SessionStatus.ACTIVE);
+        } else {
+            callSession.setStatus(SessionStatus.CREATED);
+        }
         callSession.setCreatedAt(Instant.now());
 
         CallSession objCreatedCallSession = this.objCallSessionGateway.createCallSession(callSession);

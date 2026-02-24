@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Platform - Audio Test</title>
+  <link rel="stylesheet" href="./audio-test.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Voice Platform</p>
+        <h1>Audio Streaming Test</h1>
+        <p class="subtitle">Prueba rapida de WS binario (PCM16/16k) + STT/LLM/TTS.</p>
+      </div>
+      <div class="status" id="status">Disconnected</div>
+    </header>
+
+    <section class="panel">
+      <div class="field">
+        <label for="callId">Call ID</label>
+        <input id="callId" type="text" placeholder="call-123" />
+      </div>
+      <div class="field">
+        <label for="wsUrl">WS URL</label>
+        <input id="wsUrl" type="text" placeholder="ws://localhost:8080/ws-audio/calls/{callId}" />
+      </div>
+      <div class="actions">
+        <button id="connectBtn">Connect</button>
+        <button id="disconnectBtn" disabled>Disconnect</button>
+        <button id="startBtn" disabled>Start Mic</button>
+        <button id="stopBtn" disabled>Stop Mic</button>
+        <button id="endBtn" disabled>Force END</button>
+      </div>
+    </section>
+
+    <section class="panel grid">
+      <div>
+        <h2>Events</h2>
+        <pre id="events"></pre>
+      </div>
+      <div>
+        <h2>Notes</h2>
+        <ul class="notes">
+          <li>Formato audio: PCM16, 16kHz, mono</li>
+          <li>El servidor hara VAD automatico</li>
+          <li>Force END corta el buffer manualmente</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="./audio-test.js"></script>
+</body>
+</html>

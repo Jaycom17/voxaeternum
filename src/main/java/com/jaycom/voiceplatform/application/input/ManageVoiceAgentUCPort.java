@@ -12,7 +12,7 @@ public interface ManageVoiceAgentUCPort {
 
     VoiceAgent getVoiceAgentById(String agentId);
 
-    VoiceAgent updateVoiceAgent(String agentId, VoiceAgent cmd);
+    VoiceAgent updateVoiceAgent(String agentId, VoiceAgent voiceAgent);
 
     void deleteVoiceAgent(String agentId);
 }

@@ -33,24 +33,22 @@ public class ManageVoiceAgentUCAdapter implements ManageVoiceAgentUCPort {
     }
 
     @Override
-    public VoiceAgent updateVoiceAgent(String agentId, VoiceAgent cmd) {
+    public VoiceAgent updateVoiceAgent(String agentId, VoiceAgent voiceAgent) {
         VoiceAgent objVoiceAgent = objVoiceAgentGateway.findById(agentId)
                 .orElseThrow(() -> {
                     objErrorFormatter.errorEntityNotExists("El agente solicitado no existe.");
                     return new IllegalStateException("Unreachable");
                 });
 
-        objVoiceAgent.setName(cmd.getName().trim());
+        objVoiceAgent.setName(voiceAgent.getName().trim());
 
-        objVoiceAgent.setSystemPrompt(cmd.getSystemPrompt().trim());
+        objVoiceAgent.setSystemPrompt(voiceAgent.getSystemPrompt().trim());
 
-        objVoiceAgent.setVoiceId(cmd.getVoiceId().trim());
+        objVoiceAgent.setVoiceId(voiceAgent.getVoiceId().trim());
 
-        objVoiceAgent.setFirstMessage(cmd.getFirstMessage().trim());
+        objVoiceAgent.setFirstMessage(voiceAgent.getFirstMessage().trim());
 
-        objVoiceAgent.setLanguage(cmd.getLanguage().trim());
-
-        objErrorFormatter.internalError("Se debe proporcionar al menos un campo para actualizar el agente.");
+        objVoiceAgent.setLanguage(voiceAgent.getLanguage().trim());
 
         return objVoiceAgentGateway.save(objVoiceAgent);
     }
